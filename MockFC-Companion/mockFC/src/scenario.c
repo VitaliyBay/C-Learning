@@ -3,6 +3,36 @@
 #include "clock.h"
 #include <stddef.h>
 
+typedef struct {
+    uint32_t time_ms;
+    uint8_t value;
+}  GPS_MOCK;
+
+static const GPS_MOCK gps_mock_arr[] =
+{
+    {35000, 12},
+    {35500, 10},
+    {36000, 8},
+    {36500, 6},
+    {37000, 4},
+    {37500, 3}
+};
+
+#define GPS_SCHEDULE_LEN (sizeof(gps_mock_arr) / sizeof(gps_mock_arr[0]))
+
+static void apply_gps_schedule(uint32_t now_ms, GpsData *gps_data) {
+    for(size_t i = GPS_SCHEDULE_LEN; i-- > 0; ) {
+        if(now_ms >= gps_mock_arr[i].time_ms) {
+            gps_data->satelites = gps_mock_arr[i].value;
+            break;
+        }
+    }
+
+    if(now_ms >= 37500) {
+        gps_data->fix_type = GPS_FIX_NONE;
+    }
+}
+
 void scenario_updates(ClockState *clock_state, SensorData *sensor_data) {
     if(sensor_data == NULL) {
         return;
@@ -35,10 +65,7 @@ void scenario_updates(ClockState *clock_state, SensorData *sensor_data) {
         sensor_data->attitude.roll_deg = 0;
     }
 
-    if(clock_state->now_ms >= 37500) {
-        sensor_data->gps_data.fix_type = GPS_FIX_NONE;
-        sensor_data->gps_data.satelites = 3;
-    }
+    apply_gps_schedule(clock_state->now_ms, &sensor_data->gps_data);
 
     if(clock_state->now_ms >= 45000) {
         uint32_t elapsed_ms = clock_state->now_ms - 45000;
