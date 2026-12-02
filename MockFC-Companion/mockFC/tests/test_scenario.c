@@ -23,7 +23,6 @@ void test_scenario_updates_set_altitude_to_10_when_now_ms_time_is_15000() {
     assert(sensor_data.gps_data.altitude_m == 10);
 }
 
-
 void test_scenario_updates_altitude_rise_by_0_1_every_100_ms_up_to_15000_ms() {
     ClockState clock_state;
     SensorData sensor_data;
