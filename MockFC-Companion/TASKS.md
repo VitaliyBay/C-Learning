@@ -35,7 +35,7 @@ Status legend: `[ ]` not done, `[x]` done.
 - [X] **Task 11 — Make battery drop depend on time, not on previous value**
 - [X] **Task 12 — Climb ramp from 5 s to 15 s**
 - [X] **Task 13 — Roll disturbance and recovery ramps**
-- [ ] **Task 14 — GPS satellite degradation schedule**
+- [X] **Task 14 — GPS satellite degradation schedule**
 
 ## Phase 5 — Documentation
 
