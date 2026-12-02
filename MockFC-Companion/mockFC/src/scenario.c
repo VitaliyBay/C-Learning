@@ -47,7 +47,7 @@ void scenario_updates(ClockState *clock_state, SensorData *sensor_data) {
         sensor_data->gps_data.altitude_m = 10;
     }
 
-    if(clock_state->now_ms >= 25000 || clock_state->now_ms <= 26000) {
+    if(clock_state->now_ms >= 25000 && clock_state->now_ms <= 26000) {
         uint32_t steps = (clock_state->now_ms - 25000) / 100;
         sensor_data->attitude.roll_deg = steps * 2;
     }
